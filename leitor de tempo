@@ -1,0 +1,46 @@
+meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", 
+         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+temperaturas = []
+
+for i in range(0, 12):
+    while True:
+        valor = float(input(f"Digite a temperatura de {meses[i]}: "))
+        if valor > 50 or valor < -60: 
+            print("Erro! Tente entre -60 e 50 graus.")
+        else:
+            temperaturas.append(valor)
+            break 
+
+
+#media do ano
+medANo = (temperaturas)
+media1 = sum(temperaturas) / len(temperaturas)
+# meses escaldante
+maxt = 0
+for tmax in temperaturas:
+     if tmax > 33:
+         maxt +=1
+print(f"Quantidade de meses escaldantes: {maxt}")
+print (f"media do ano é {media1}" )
+
+maior_temp = max(temperaturas)
+
+#  Descobre em qual posiçao (0 a 11) esse valor esta
+indice_maior = temperaturas.index(maior_temp)
+
+# Usa essa posiçao para buscar o nome na lista 'meses'
+mes_nome = meses[indice_maior]
+
+print(f"mes mais escaldante do ano: {mes_nome} {maior_temp}")
+
+maior_temp = min(temperaturas)
+
+#  Descobre em qual posiçao (0 a 11) esse valor esta
+indice_maior = temperaturas.index(maior_temp)
+
+# Usa essa posiçao para buscar o nome na lista 'meses'
+mes_nome = meses[indice_maior]
+
+print(f"mes mais friolento do ano: {mes_nome} {maior_temp}")
+#adendo, usando float com virgula não funciona, apenas com ponto final. ex: 3.6
